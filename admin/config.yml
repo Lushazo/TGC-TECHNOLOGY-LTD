@@ -1,0 +1,89 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_TGC_WEBSITE_REPOSITORY
+  branch: main
+
+site_url: https://YOUR-DOMAIN.example
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+logo:
+  src: /assets/tgc-logo.png
+  show_in_header: true
+publish_mode: editorial_workflow
+
+collections:
+  - name: site
+    label: Website Settings
+    files:
+      - name: site_settings
+        label: Main Website Settings
+        file: content/site.json
+        fields:
+          - label: Company
+            name: company
+            widget: object
+            fields:
+              - {label: Company Name, name: name, widget: string}
+              - {label: Short Name, name: shortName, widget: string}
+              - {label: Tagline, name: tagline, widget: string}
+              - {label: Phone, name: phone, widget: string}
+              - {label: Email, name: email, widget: string}
+              - {label: WhatsApp Number, name: whatsapp, widget: string, hint: "Country code + number, no + or spaces."}
+              - {label: Location, name: location, widget: string}
+          - label: Social Media
+            name: social
+            widget: object
+            fields:
+              - {label: Facebook URL, name: facebook, widget: string, required: false}
+              - {label: Instagram URL, name: instagram, widget: string, required: false}
+              - {label: TikTok URL, name: tiktok, widget: string, required: false}
+              - {label: LinkedIn URL, name: linkedin, widget: string, required: false}
+              - {label: X URL, name: x, widget: string, required: false}
+              - {label: YouTube URL, name: youtube, widget: string, required: false}
+          - label: Branding
+            name: branding
+            widget: object
+            fields:
+              - {label: Main Logo, name: logo, widget: image, required: false}
+              - {label: Footer Logo, name: footerLogo, widget: image, required: false}
+              - {label: Favicon, name: favicon, widget: image, required: false}
+          - label: Appearance
+            name: theme
+            widget: object
+            fields:
+              - {label: Primary Blue, name: primaryColor, widget: color, default: "#1f6fff"}
+              - {label: Accent Color, name: accentColor, widget: color, default: "#3d8bff"}
+              - {label: Main Dark Background, name: backgroundColor, widget: color, default: "#071525"}
+              - {label: Surface Dark Color, name: surfaceColor, widget: color, default: "#0d223b"}
+              - {label: Text Color, name: textColor, widget: color, default: "#ffffff"}
+              - {label: Muted Text Color, name: mutedTextColor, widget: color, default: "#a9b7c8"}
+          - label: Homepage
+            name: homepage
+            widget: object
+            fields:
+              - {label: News Intro, name: newsIntro, widget: string}
+              - {label: News Background Image, name: newsBackground, widget: image, required: false}
+              - {label: Problems Section Background, name: painBackground, widget: image, required: false}
+          - label: Services
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - {label: Slug, name: slug, widget: string}
+              - {label: Title, name: title, widget: string}
+              - {label: Short Description, name: short, widget: text}
+              - {label: Problem, name: pain, widget: text}
+              - {label: Bullet Points, name: bullets, widget: list, field: {label: Point, name: point, widget: string}}
+              - {label: Service Image, name: image, widget: image, required: false}
+              - {label: Photo Source, name: source, widget: string, required: false}
+          - label: News Updates
+            name: news
+            widget: list
+            summary: "{{fields.category}} — {{fields.title}}"
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Category, name: category, widget: select, options: [Technology, Company, Jobs]}
+              - {label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}
+              - {label: Short Description, name: excerpt, widget: text}
+              - {label: News Image, name: image, widget: image, required: false}
+              - {label: Published, name: published, widget: boolean, default: true}
